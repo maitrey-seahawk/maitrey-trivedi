@@ -7,3 +7,19 @@
 # Node version comes from .nvmrc.
 [build.environment]
   ASTRO_TELEMETRY_DISABLED = "1"
+
+# Old multi-page addresses now live as sections of the home page.
+[[redirects]]
+  from = "/about/*"
+  to = "/#about"
+  status = 301
+
+[[redirects]]
+  from = "/projects/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/*"
+  to = "/"
+  status = 301

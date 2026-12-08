@@ -15,17 +15,15 @@ npm run check    # type check
 
 ## Where to edit
 
-| What                                  | File                                     |
-| ------------------------------------- | ---------------------------------------- |
-| Name, email, LinkedIn, nav, page copy | `src/config.ts`                          |
-| Home page tiles                       | `src/data/home.ts`                       |
-| About bio and portrait                | `src/data/about.ts` (photo in `public/`) |
-| Experience timeline, skills, tools    | `src/data/experience.ts`                 |
-| Projects (one Markdown file each)     | `src/content/projects/`                  |
-| Writing (blog posts)                  | `src/content/blog/`                      |
-| Colors and fonts                      | `packages/ui/styles.css`                 |
-| Domain                                | `SITE_URL` (see `.env.example`)          |
+| What                               | File                                     |
+| ---------------------------------- | ---------------------------------------- |
+| Name, email, LinkedIn, nav         | `src/config.ts`                          |
+| Top tiles on the page              | `src/data/home.ts`                       |
+| About bio and photo                | `src/data/about.ts` (photo in `public/`) |
+| Experience timeline, skills, tools | `src/data/experience.ts`                 |
+| Page layout and sections           | `src/pages/index.astro`                  |
+| Colors and fonts                   | `packages/ui/styles.css`                 |
+| Domain                             | `SITE_URL` (see `.env.example`)          |
 
-Posts and projects with `draft: true` show only in `npm run dev`. Remove the
-flag to publish them. Search for `TODO` to find everything still waiting for
-real details.
+It is a one-page site: the menu links jump to sections of the home page.
+Search for `TODO` to find everything still waiting for real details.

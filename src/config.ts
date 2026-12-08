@@ -1,7 +1,6 @@
 /**
  * Site-wide settings: who you are, where to find you, and page copy.
- * Page content lives in src/data/, projects in src/content/projects/ and
- * posts in src/content/blog/. Set your domain with SITE_URL (see .env.example).
+ * Page content lives in src/data/. Set your domain with SITE_URL (see .env.example).
  */
 
 export const SITE = {
@@ -36,28 +35,12 @@ export const SOCIALS = [{ label: 'LinkedIn', href: LINKS.linkedin }].filter(
 )
 
 /** Where "get in touch" buttons point: email, then LinkedIn, then About. */
-export const CONTACT_HREF = LINKS.email || LINKS.linkedin || '/about/'
+export const CONTACT_HREF = LINKS.email || LINKS.linkedin || '/#about'
 
+/** Sections of the one-page site; each href is an anchor on the home page. */
 export const NAV = [
-  { label: 'About', href: '/about/' },
-  { label: 'Projects', href: '/projects/' },
-  { label: 'Writing', href: '/blog/' },
+  { label: 'About', href: '/#about' },
+  { label: 'Experience', href: '/#experience' },
+  { label: 'Skills', href: '/#skills' },
+  { label: 'Contact', href: '/#contact' },
 ]
-
-export const PAGES = {
-  about: {
-    title: 'About',
-    description:
-      'Customer Success Manager, Certified ScrumMaster® and project manager. Bio, experience and skills.',
-  },
-  projects: {
-    title: 'Projects',
-    description:
-      'Web, software and process projects I have led: from hacked-site recoveries to new builds and team playbooks.',
-  },
-  blog: {
-    title: 'Writing',
-    description:
-      'Notes on Agile delivery, customer success, and keeping distributed teams in sync.',
-  },
-}

@@ -6,9 +6,9 @@ export const IDENTITY = {
   name: SITE.title,
   statement:
     'I keep projects, clients and distributed teams moving: on time, in sync, and with no surprises.',
-  primary: { label: 'See projects', href: '/projects/' },
-  secondary: { label: 'About me', href: '/about/' },
-  location: { label: 'Certified ScrumMaster® (CSM)', href: '/about/#skills' },
+  primary: { label: 'About me', href: '/#about' },
+  secondary: { label: 'Experience', href: '/#experience' },
+  location: { label: 'Certified ScrumMaster® (CSM)', href: '/#skills' },
   meta: [
     { label: 'Experience', value: `${YEARS_OF_EXPERIENCE} years` },
     { label: 'Focus', value: 'Agile delivery & client success' },
@@ -30,7 +30,7 @@ export const BUILDING = {
   summary:
     'Streamlining how the team communicates, resolves issues and manages projects.',
   tags: ['Process', 'Communication', 'Automation', 'Mentoring'],
-  href: '/projects/process-streamlining/',
+  href: '/#experience',
 }
 
 export const SELECTED_WORK = {
@@ -41,8 +41,8 @@ export const SELECTED_WORK = {
     { label: 'Process improvement', icon: 'chart' },
     { label: 'Team mentoring', icon: 'spark' },
   ] as const,
-  href: '/projects/',
-  action: 'View projects',
+  href: '/#skills',
+  action: 'See my skills',
 }
 
 export const TOOLS = {
