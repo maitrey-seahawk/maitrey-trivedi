@@ -1,0 +1,9 @@
+# Netlify build settings. Netlify sets URL to the site's address, which
+# astro.config.ts uses for canonical links, the sitemap, RSS and share images.
+[build]
+  command = "SITE_URL=${SITE_URL:-$URL} npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+  ASTRO_TELEMETRY_DISABLED = "1"
