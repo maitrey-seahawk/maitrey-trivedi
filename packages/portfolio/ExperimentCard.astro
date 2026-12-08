@@ -4,13 +4,15 @@ import { withBase } from '@terrazzo/ui'
 import type { Experiment } from './types.ts'
 
 interface Props {
-  item: Experiment
+  item: Pick<Experiment, 'slug' | 'title' | 'kind' | 'blurb' | 'cover'>
   /** 1-based position, shown as a large number on hover. */
   index: number
   href: string
+  /** Link text at the bottom of the card. */
+  action?: string
 }
 
-const { item, index, href } = Astro.props
+const { item, index, href, action = 'Explore experiment' } = Astro.props
 const number = String(index).padStart(2, '0')
 ---
 
@@ -58,7 +60,7 @@ const number = String(index).padStart(2, '0')
       {item.blurb}
     </p>
     <span class="bento-arrow text-foreground relative mt-auto pt-6">
-      Explore experiment <span aria-hidden="true">→</span>
+      {action} <span aria-hidden="true">→</span>
     </span>
   </div>
 </a>

@@ -1,0 +1,175 @@
+---
+import { withBase } from '@terrazzo/ui'
+import type { GetStaticPaths } from 'astro'
+import { render } from 'astro:content'
+import PageLayout from '../../layouts/PageLayout.astro'
+import { PAGES } from '../../config.ts'
+import { getProjects } from '../../lib/projects.ts'
+
+export const getStaticPaths = (async () => {
+  const projects = await getProjects()
+  return projects.map((project, index) => ({
+    params: { slug: project.id },
+    props: { project, index },
+  }))
+}) satisfies GetStaticPaths
+
+const { project, index } = Astro.props
+const { data } = project
+const { Content } = await render(project)
+const projectNumber = String(index + 1).padStart(2, '0')
+const facts = [
+  { label: 'Role', value: data.role },
+  { label: 'When', value: data.period },
+  ...(data.context ? [{ label: 'For', value: data.context }] : []),
+]
+---
+
+<PageLayout title={data.title} description={data.summary}>
+  <Fragment slot="header">
+    <nav aria-label="Breadcrumb" class="text-muted-foreground mb-4 text-sm">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li>
+          <a href={withBase('/')} class="hover:text-primary transition-colors">
+            Home
+          </a>
+        </li>
+        <li aria-hidden="true">›</li>
+        <li>
+          <a
+            href={withBase('/projects/')}
+            class="hover:text-primary transition-colors"
+          >
+            {PAGES.projects.title}
+          </a>
+        </li>
+        <li aria-hidden="true">›</li>
+        <li class="text-foreground" aria-current="page">
+          {data.title}
+        </li>
+      </ol>
+    </nav>
+    <div class="flex items-center gap-3">
+      <span class="text-primary font-mono text-sm">/{projectNumber}</span>
+      <span class="bento-label">{data.kind}</span>
+    </div>
+    <h1 class="mt-5 max-w-3xl text-4xl font-semibold tracking-[-0.035em] sm:text-6xl">
+      {data.title}
+    </h1>
+    <p class="text-muted-foreground mt-5 max-w-2xl text-base leading-relaxed sm:text-lg">
+      {data.summary}
+    </p>
+  </Fragment>
+
+  <div class="project-detail">
+    <div class="grid max-w-5xl gap-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(17rem,0.75fr)]">
+      <section
+        class="bento-tile group relative overflow-hidden p-6 sm:p-8"
+        aria-labelledby="did-heading"
+      >
+        <span
+          class="bento-wake bento-wake-mark text-primary pointer-events-none absolute -top-9 -right-3 font-mono text-9xl font-semibold"
+          aria-hidden="true"
+        >
+          {projectNumber}
+        </span>
+        <h2
+          id="did-heading"
+          class="bento-label bento-wake bento-wake-label relative"
+        >
+          What I did
+        </h2>
+        <div class="project-body text-muted-foreground relative mt-5 max-w-xl leading-relaxed">
+          <Content />
+        </div>
+      </section>
+
+      <aside class="bento-tile group p-6 sm:p-8">
+        <p class="bento-label bento-wake bento-wake-label">At a glance</p>
+        <dl class="mt-5 space-y-3">
+          {facts.map((fact, i) => (
+            <div
+              class="border-border/60 bento-wake bento-wake-x border-b pb-3 last:border-0 last:pb-0"
+              style={`--wake-delay: ${i * 45}ms`}
+            >
+              <dt class="text-muted-foreground font-mono text-[0.65rem] tracking-[0.14em] uppercase">
+                {fact.label}
+              </dt>
+              <dd class="mt-1 text-sm font-medium">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+        {data.tags.length > 0 && (
+          <ul class="mt-6 flex flex-wrap gap-2" aria-label="Tags">
+            {data.tags.map((tag) => (
+              <li class="bg-secondary text-secondary-foreground rounded-md px-2 py-1 font-mono text-[0.65rem] tracking-wide">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )}
+      </aside>
+    </div>
+
+    {data.outcomes.length > 0 && (
+      <section class="mt-12 max-w-5xl" aria-labelledby="outcomes-heading">
+        <div class="flex items-baseline justify-between gap-4">
+          <div>
+            <p class="bento-label">Results</p>
+            <h2
+              id="outcomes-heading"
+              class="mt-2 text-2xl font-semibold tracking-tight"
+            >
+              What it changed
+            </h2>
+          </div>
+          <span class="text-muted-foreground font-mono text-xs">
+            {data.outcomes.length} outcomes
+          </span>
+        </div>
+        <ol class="mt-6 grid gap-3 md:grid-cols-3">
+          {data.outcomes.map((outcome, i) => (
+            <li class="bento-tile group p-5">
+              <span class="text-primary bento-wake bento-wake-fade font-mono text-xs">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <p class="bento-wake bento-wake-up mt-5 text-sm leading-relaxed">
+                {outcome}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    <nav class="mt-12 max-w-5xl border-t pt-6" aria-label="Projects navigation">
+      <a
+        href={withBase('/projects/')}
+        class="text-muted-foreground hover:text-foreground inline-flex items-center gap-2 text-sm transition-colors"
+      >
+        <span aria-hidden="true">←</span> All projects
+      </a>
+    </nav>
+  </div>
+</PageLayout>
+
+<style>
+  .project-detail :global(.bento-tile:hover) .bento-wake-mark {
+    opacity: 0.18;
+  }
+  .project-body :global(p + p),
+  .project-body :global(p + ul),
+  .project-body :global(ul + p) {
+    margin-top: 1rem;
+  }
+  .project-body :global(ul) {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .project-body :global(li + li) {
+    margin-top: 0.5rem;
+  }
+  .project-body :global(strong) {
+    color: hsl(var(--foreground));
+  }
+</style>

@@ -1,67 +1,63 @@
 /**
  * Site-wide settings: who you are, where to find you, and page copy.
- * Page content lives in src/data/ and blog posts in src/content/blog/.
- * Set your domain as `site` in astro.config.ts.
+ * Page content lives in src/data/, projects in src/content/projects/ and
+ * posts in src/content/blog/. Set your domain with SITE_URL (see .env.example).
  */
 
 export const SITE = {
   /** Your name; used as the site title. */
-  title: 'Alex Morgan',
+  title: 'Maitrey Trivedi',
   description:
-    'Product engineer in Lisbon. Design systems, web apps, and small tools that ship.',
+    'Customer Success Manager and Certified ScrumMaster® with 6+ years leading distributed teams to deliver web, software and eCommerce projects.',
   /** Default author on posts and in feeds. */
-  author: 'Alex Morgan',
-  jobTitle: 'Product Engineer',
+  author: 'Maitrey Trivedi',
+  jobTitle: 'Customer Success Manager',
   /** Letter in the header badge. */
-  monogram: 'A',
+  monogram: 'M',
   /** Letters on generated share images. */
-  ogMonogram: 'AM',
+  ogMonogram: 'MT',
   lang: 'en',
   /** "Source" link in the footer; empty string hides it. */
-  sourceUrl: 'https://github.com/trivedi-vatsal/astro-terrazzo',
+  sourceUrl: '',
 }
 
+/**
+ * Leave a link empty ('') to hide it everywhere on the site.
+ * TODO: add your public email (as 'mailto:you@domain.com') and LinkedIn URL.
+ */
 export const LINKS = {
-  email: 'mailto:hello@example.com',
-  github: 'https://github.com',
-  linkedin: 'https://linkedin.com',
-  instagram: 'https://instagram.com',
-  dribbble: 'https://dribbble.com',
-  behance: 'https://behance.net',
-  devto: 'https://dev.to',
+  email: '',
+  linkedin: '',
 }
 
 /** Shown in the footer and as `sameAs` in structured data. */
-export const SOCIALS = [
-  { label: 'GitHub', href: LINKS.github },
-  { label: 'LinkedIn', href: LINKS.linkedin },
-  { label: 'Instagram', href: LINKS.instagram },
-]
+export const SOCIALS = [{ label: 'LinkedIn', href: LINKS.linkedin }].filter(
+  (social) => social.href,
+)
+
+/** Where "get in touch" buttons point: email, then LinkedIn, then About. */
+export const CONTACT_HREF = LINKS.email || LINKS.linkedin || '/about/'
 
 export const NAV = [
   { label: 'About', href: '/about/' },
-  { label: 'Work', href: '/work/' },
-  { label: 'Experiments', href: '/experiments/' },
-  { label: 'Journal', href: '/blog/' },
+  { label: 'Projects', href: '/projects/' },
+  { label: 'Writing', href: '/blog/' },
 ]
 
 export const PAGES = {
   about: {
     title: 'About',
     description:
-      'Product engineer in Lisbon. Bio, stack, and life outside code.',
+      'Customer Success Manager, Certified ScrumMaster® and project manager. Bio, experience and skills.',
   },
-  work: {
-    title: 'Work',
+  projects: {
+    title: 'Projects',
     description:
-      'I build design systems and the web apps that use them, and lead projects from the first sketch to the production release.',
-  },
-  experiments: {
-    title: 'Experiments',
-    description: 'Side projects, tools, and design studies.',
+      'Web, software and process projects I have led: from hacked-site recoveries to new builds and team playbooks.',
   },
   blog: {
-    title: 'Journal',
-    description: 'Notes on design systems, the web, and building things.',
+    title: 'Writing',
+    description:
+      'Notes on Agile delivery, customer success, and keeping distributed teams in sync.',
   },
 }

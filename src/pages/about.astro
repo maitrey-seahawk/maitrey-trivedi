@@ -1,9 +1,10 @@
 ---
 import { withBase } from '@terrazzo/ui'
-import { LocationMap, Shelf, StackFolders } from '@terrazzo/portfolio'
+import { StackFolders, WorkTimeline } from '@terrazzo/portfolio'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { PAGES } from '../config.ts'
-import { FOLDERS, INTRO, PHOTOS, PLACES, SHELF } from '../data/about.ts'
+import { FOLDERS, INTRO } from '../data/about.ts'
+import { ROLES, TOOLS } from '../data/experience.ts'
 ---
 
 <BaseLayout title={PAGES.about.title} description={PAGES.about.description}>
@@ -44,67 +45,75 @@ import { FOLDERS, INTRO, PHOTOS, PLACES, SHELF } from '../data/about.ts'
           </div>
 
           <p class="text-muted-foreground mt-10 font-mono text-[0.65rem] tracking-[0.14em] uppercase">
-            Work history lives on{' '}
+            Selected work lives on{' '}
             <a
-              href={withBase('/work/')}
+              href={withBase('/projects/')}
               class="text-foreground underline-offset-4 hover:underline"
             >
-              /work
+              /projects
             </a>
           </p>
         </div>
       </div>
     </section>
 
-    <section class="mx-auto w-full max-w-4xl px-5 py-10 sm:py-14">
-      <StackFolders folders={FOLDERS} />
+    <section
+      id="experience"
+      class="mx-auto w-full max-w-4xl scroll-mt-24 px-5 py-10 sm:py-14"
+      aria-labelledby="experience-heading"
+    >
+      <h2
+        id="experience-heading"
+        class="mb-8 text-2xl font-semibold tracking-tight sm:text-3xl"
+      >
+        Experience
+      </h2>
+      <WorkTimeline roles={ROLES} />
     </section>
 
-    <LocationMap places={PLACES} />
-
-    <section id="shelf" class="mx-auto w-full max-w-4xl px-5 py-16 sm:py-20">
-      <Shelf items={SHELF} />
+    <section
+      id="skills"
+      class="mx-auto w-full max-w-4xl scroll-mt-24 px-5 py-10 sm:py-14"
+      aria-labelledby="skills-heading"
+    >
+      <h2
+        id="skills-heading"
+        class="mb-8 text-2xl font-semibold tracking-tight sm:text-3xl"
+      >
+        Skills
+      </h2>
+      <StackFolders folders={FOLDERS} />
     </section>
 
     <section
       class="mx-auto w-full max-w-4xl px-5 pt-4 pb-24 sm:pb-32"
-      aria-labelledby="photos-heading"
+      aria-labelledby="cert-heading"
     >
-      <div class="flex items-baseline justify-between gap-4">
-        <h2
-          id="photos-heading"
-          class="text-2xl font-semibold tracking-tight sm:text-3xl"
-        >
-          {PHOTOS.title}
-        </h2>
-        <a
-          href={withBase(PHOTOS.link.href)}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-muted-foreground hover:text-foreground font-mono text-xs tracking-wide transition-colors"
-        >
-          {PHOTOS.link.label}
-        </a>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div class="bento-tile p-6 sm:p-8">
+          <p class="bento-label">Certification</p>
+          <h2
+            id="cert-heading"
+            class="mt-3 text-xl font-semibold tracking-tight"
+          >
+            Certified ScrumMaster® (CSM)
+          </h2>
+          <p class="text-muted-foreground mt-2 text-sm leading-relaxed">
+            Agile facilitation, sprint ceremonies, and helping teams deliver in
+            short, predictable cycles.
+          </p>
+        </div>
+        <div class="bento-tile p-6 sm:p-8">
+          <p class="bento-label">Tools</p>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {[...TOOLS, 'Trello workflow automation'].map((tool) => (
+              <li class="bg-secondary text-secondary-foreground rounded-md px-2.5 py-1 font-mono text-xs tracking-wide">
+                {tool}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-
-      <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-3">
-        {PHOTOS.categories.map((cat) => (
-          <li>
-            <a
-              href={withBase(cat.href)}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-muted-foreground hover:text-foreground font-mono text-sm tracking-[0.08em] uppercase transition-colors"
-            >
-              {cat.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-
-      <p class="text-foreground/65 mt-8 max-w-md text-base leading-relaxed">
-        {PHOTOS.text}
-      </p>
     </section>
   </main>
 </BaseLayout>

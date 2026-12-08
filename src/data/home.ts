@@ -1,98 +1,59 @@
-import { yearsOfExperience, type IconLink } from '@terrazzo/portfolio'
-import { LINKS, SITE } from '../config.ts'
-import { ROLES } from './work.ts'
+import { CONTACT_HREF, SITE } from '../config.ts'
+import { TOOLS as TOOL_NAMES, YEARS_OF_EXPERIENCE } from './experience.ts'
 
 export const IDENTITY = {
-  eyebrow: 'Engineer in Lisbon',
+  eyebrow: 'Customer Success · Project Management',
   name: SITE.title,
   statement:
-    'I build calm, fast web products: design systems, data-heavy dashboards, and the small tools that keep teams shipping.',
-  primary: { label: 'See the work', href: '/work/' },
+    'I keep projects, clients and distributed teams moving: on time, in sync, and with no surprises.',
+  primary: { label: 'See projects', href: '/projects/' },
   secondary: { label: 'About me', href: '/about/' },
-  location: { label: 'Based in Lisbon, Portugal', href: '/about/#place' },
+  location: { label: 'Certified ScrumMaster® (CSM)', href: '/about/#skills' },
   meta: [
-    { label: 'Experience', value: `${yearsOfExperience(ROLES)} years` },
-    { label: 'Focus', value: 'Web / Design systems' },
-    { label: 'Based', value: 'Lisbon, PT' },
+    { label: 'Experience', value: `${YEARS_OF_EXPERIENCE} years` },
+    { label: 'Focus', value: 'Agile delivery & client success' },
+    { label: 'Certified', value: 'ScrumMaster® (CSM)' },
   ],
 }
 
 export const NOW = {
-  role: 'Senior Product Engineer · Northwind Labs',
+  role: 'Customer Success Manager · Seahawk Media',
   building:
-    'A design system and component library shared by four product teams.',
-  exploring: ['Design tokens', 'Edge rendering', 'Local-first apps'],
-  updated: 'October 2026',
-}
-
-export const FEATURED = {
-  name: 'Lumen',
-  description:
-    'A small habit tracker that works offline and syncs when you are back online. No account, no tracking.',
-  tags: ['Local-first', 'PWA', 'IndexedDB', 'Open source'],
-  caption: 'Side project, open source',
-  href: 'https://example.com',
-  external: true,
+    'Coordinating website repairs, updates, new builds and custom development for clients, and mentoring the CSM team.',
+  exploring: ['Agile delivery', 'Workflow automation', 'Client experience'],
+  updated: 'December 2026',
 }
 
 export const BUILDING = {
-  status: 'Exploring',
-  title: 'Design system experiments',
+  status: 'Improving',
+  title: 'Smoother delivery, happier clients',
   summary:
-    'Tokens, components, and docs that stay in sync with the code they describe.',
-  tags: ['Tokens', 'Components', 'Docs', 'Accessibility'],
-  href: '/experiments/',
+    'Streamlining how the team communicates, resolves issues and manages projects.',
+  tags: ['Process', 'Communication', 'Automation', 'Mentoring'],
+  href: '/projects/process-streamlining/',
 }
 
 export const SELECTED_WORK = {
-  title: 'Selected work',
+  title: 'What I do',
   themes: [
-    { label: 'Design Systems', icon: 'layers' },
-    { label: 'Web Apps', icon: 'network' },
-    { label: 'Dashboards', icon: 'chart' },
-    { label: 'Developer Tools', icon: 'terminal' },
+    { label: 'Agile delivery', icon: 'layers' },
+    { label: 'Client success', icon: 'network' },
+    { label: 'Process improvement', icon: 'chart' },
+    { label: 'Team mentoring', icon: 'spark' },
   ] as const,
-  href: '/work/',
-  action: 'View work',
+  href: '/projects/',
+  action: 'View projects',
 }
-
-/** Names match brand icons in packages/ui/brands.ts; others get a monogram. */
-export const STACK = [
-  { name: 'TypeScript', useCases: ['Product apps', 'Typed APIs', 'Tooling'] },
-  { name: 'React', useCases: ['Interfaces', 'Design systems'] },
-  { name: 'Node.js', useCases: ['APIs', 'Build scripts', 'Automation'] },
-  { name: 'Python', useCases: ['Data work', 'Scripts'] },
-  { name: 'PostgreSQL', useCases: ['Product data', 'Analytics'] },
-  { name: 'Docker', useCases: ['Local dev', 'Deploys'] },
-  { name: 'Figma', useCases: ['Design', 'Prototypes', 'Handoff'] },
-  { name: 'Astro', useCases: ['Content sites', 'Docs', 'This site'] },
-]
 
 export const TOOLS = {
-  title: 'Current rotation',
-  description: 'Apps I keep open for design, planning, and writing.',
-  tools: ['Figma', 'Linear', 'Notion', 'Raycast'],
-}
-
-export const LIFE = {
-  title: 'Life outside code',
-  interests: [
-    {
-      label: 'Photography',
-      href: LINKS.instagram,
-      external: true,
-      icon: 'camera',
-    },
-    { label: 'Travel', href: LINKS.instagram, external: true, icon: 'compass' },
-    { label: 'Design', href: LINKS.dribbble, external: true, icon: 'triangle' },
-    { label: 'Open Source', href: LINKS.github, external: true, icon: 'spark' },
-  ] satisfies IconLink[],
-  caption: 'Photography and long walks when I am away from the keyboard.',
+  title: 'Toolkit',
+  description: 'Where my projects, sprints and client requests live.',
+  tools: TOOL_NAMES,
 }
 
 export const CONTACT = {
-  href: LINKS.email,
-  heading: 'Have an interesting problem?',
-  subheading: "Let's build something.",
+  href: CONTACT_HREF,
+  heading: 'Have a project that needs steering?',
+  subheading: "Let's talk.",
   action: 'Get in touch',
 }

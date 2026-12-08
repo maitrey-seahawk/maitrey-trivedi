@@ -18,19 +18,23 @@ const link =
       aria-label="Footer links"
       class="flex flex-col items-center gap-2 md:items-start"
     >
-      <ContactNote
-        email={LINKS.email}
-        label="Send a note"
-        subject={`A note from ${Astro.site?.host ?? 'your site'}`}
-      />
+      {LINKS.email && (
+        <ContactNote
+          email={LINKS.email}
+          label="Send a note"
+          subject={`A note from ${Astro.site?.host ?? 'your site'}`}
+        />
+      )}
       {SOCIALS.map(({ href, label }) => (
         <a href={href} target="_blank" rel="noopener noreferrer" class={link}>
           {label}
         </a>
       ))}
-      <a href={LINKS.email} class={link}>
-        Email
-      </a>
+      {LINKS.email && (
+        <a href={LINKS.email} class={link}>
+          Email
+        </a>
+      )}
     </nav>
 
     <p class="text-muted-foreground text-center text-xs md:pt-1 md:text-right">
