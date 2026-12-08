@@ -4,6 +4,6 @@
   command = "SITE_URL=${SITE_URL:-$URL} npm run build"
   publish = "dist"
 
+# Node version comes from .nvmrc.
 [build.environment]
-  NODE_VERSION = "24"
   ASTRO_TELEMETRY_DISABLED = "1"
