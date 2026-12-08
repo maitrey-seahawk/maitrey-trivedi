@@ -1,4 +1,4 @@
-import { CONTACT_HREF, SITE } from '../config.ts'
+import { SITE } from '../config.ts'
 import { TOOLS as TOOL_NAMES, YEARS_OF_EXPERIENCE } from './experience.ts'
 
 export const IDENTITY = {
@@ -49,11 +49,4 @@ export const TOOLS = {
   title: 'Toolkit',
   description: 'Where my projects, sprints and client requests live.',
   tools: TOOL_NAMES,
-}
-
-export const CONTACT = {
-  href: CONTACT_HREF,
-  heading: 'Have a project that needs steering?',
-  subheading: "Let's talk.",
-  action: 'Get in touch',
 }

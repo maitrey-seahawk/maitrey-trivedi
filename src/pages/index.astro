@@ -2,7 +2,6 @@
 import { withBase } from '@terrazzo/ui'
 import {
   BuildingTile,
-  ContactTile,
   IdentityTile,
   NowTile,
   StackFolders,
@@ -14,14 +13,7 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import { SITE } from '../config.ts'
 import { FOLDERS, INTRO } from '../data/about.ts'
 import { ROLES, TOOLS as TOOL_NAMES } from '../data/experience.ts'
-import {
-  BUILDING,
-  CONTACT,
-  IDENTITY,
-  NOW,
-  SELECTED_WORK,
-  TOOLS,
-} from '../data/home.ts'
+import { BUILDING, IDENTITY, NOW, SELECTED_WORK, TOOLS } from '../data/home.ts'
 
 const sectionHeading = 'mb-8 text-2xl font-semibold tracking-tight sm:text-3xl'
 ---
@@ -89,7 +81,7 @@ const sectionHeading = 'mb-8 text-2xl font-semibold tracking-tight sm:text-3xl'
 
     <section
       id="skills"
-      class="mx-auto w-full max-w-4xl scroll-mt-20 px-5 py-10 sm:py-14"
+      class="mx-auto w-full max-w-4xl scroll-mt-20 px-5 pt-10 pb-20 sm:pt-14 sm:pb-28"
       aria-labelledby="skills-heading"
     >
       <h2 id="skills-heading" class={sectionHeading}>
@@ -118,16 +110,6 @@ const sectionHeading = 'mb-8 text-2xl font-semibold tracking-tight sm:text-3xl'
             ))}
           </ul>
         </div>
-      </div>
-    </section>
-
-    <!-- The contact tile itself carries id="contact" for the menu link. -->
-    <section
-      class="mx-auto w-full max-w-6xl scroll-mt-20 px-3 pt-10 pb-16 sm:px-4 md:px-6"
-      aria-label="Contact"
-    >
-      <div class="bento-grid home-bento">
-        <ContactTile {...CONTACT} />
       </div>
     </section>
   </main>
@@ -165,9 +147,6 @@ const sectionHeading = 'mb-8 text-2xl font-semibold tracking-tight sm:text-3xl'
     .home-bento :global([data-tile='tools']) {
       order: 5;
       grid-column: span 3;
-    }
-    .home-bento :global([data-tile='contact']) {
-      grid-column: span 12;
     }
   }
   @media (max-width: 639px) {

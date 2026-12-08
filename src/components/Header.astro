@@ -27,9 +27,12 @@ const pathname = Astro.url.pathname
     >
       {NAV.map((link) => {
         const active = pathname.startsWith(withBase(link.href))
+        const external = /^https?:\/\//.test(link.href)
         return (
           <a
             href={withBase(link.href)}
+            target={external ? '_blank' : undefined}
+            rel={external ? 'noopener noreferrer' : undefined}
             aria-current={active ? 'page' : undefined}
             class:list={[
               buttonClass({ variant: 'ghost', size: 'nav' }),

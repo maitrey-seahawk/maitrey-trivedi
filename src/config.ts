@@ -22,11 +22,11 @@ export const SITE = {
 
 /**
  * Leave a link empty ('') to hide it everywhere on the site.
- * TODO: add your public email (as 'mailto:you@domain.com') and LinkedIn URL.
+ * Email, if added, must look like 'mailto:you@domain.com'.
  */
 export const LINKS = {
   email: '',
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/maitrey-trivedi/',
 }
 
 /** Shown in the footer and as `sameAs` in structured data. */
@@ -34,13 +34,10 @@ export const SOCIALS = [{ label: 'LinkedIn', href: LINKS.linkedin }].filter(
   (social) => social.href,
 )
 
-/** Where "get in touch" buttons point: email, then LinkedIn, then About. */
-export const CONTACT_HREF = LINKS.email || LINKS.linkedin || '/#about'
-
 /** Sections of the one-page site; each href is an anchor on the home page. */
 export const NAV = [
   { label: 'About', href: '/#about' },
   { label: 'Experience', href: '/#experience' },
   { label: 'Skills', href: '/#skills' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'LinkedIn', href: LINKS.linkedin },
 ]
