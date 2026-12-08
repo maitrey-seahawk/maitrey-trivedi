@@ -3,12 +3,9 @@ import { SKILL_GROUPS, YEARS_OF_EXPERIENCE } from './experience.ts'
 
 export const INTRO = {
   greeting: "Hi, I'm Maitrey.",
-  /**
-   * Portrait next to the bio.
-   * TODO: replace public/me.svg with your own photo (e.g. public/me.jpg) and update this path.
-   */
-  portrait: '/me.svg',
-  portraitAlt: 'Portrait illustration',
+  /** Photo next to the bio; the file lives in public/. */
+  portrait: '/maitrey.jpg',
+  portraitAlt: 'Maitrey Trivedi',
   paragraphs: [
     `I'm a Certified ScrumMaster® and project manager with ${YEARS_OF_EXPERIENCE} years of experience leading distributed teams to deliver software, web and eCommerce projects.`,
     "I'm known for solving problems and focusing on solutions: when something gets in the way of a project, I find out why and fix the process behind it. Along the way I've sped up delivery, raised client satisfaction and made workflows run more smoothly for the teams I work with.",

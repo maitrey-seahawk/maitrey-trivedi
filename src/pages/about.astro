@@ -15,15 +15,15 @@ import { ROLES, TOOLS } from '../data/experience.ts'
     >
       <div class="grid items-start gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] md:gap-16 lg:gap-24">
         <div class="mx-auto w-full max-w-[420px] md:sticky md:top-24 md:mx-0 md:max-w-none">
-          <figure class="portrait-frame">
+          <figure class="portrait-frame portrait-photo">
             <img
               src={withBase(INTRO.portrait)}
               alt={INTRO.portraitAlt}
-              width={560}
-              height={650}
+              width={1020}
+              height={1020}
               loading="eager"
               decoding="async"
-              class="portrait-ink anim-float w-full"
+              class="aspect-[560/650] w-full object-cover object-top"
             />
           </figure>
         </div>
@@ -117,3 +117,11 @@ import { ROLES, TOOLS } from '../data/experience.ts'
     </section>
   </main>
 </BaseLayout>
+
+<style>
+  /* A photo fills the frame edge to edge, unlike the theme's drawing. */
+  .portrait-photo {
+    padding: 0;
+    background: hsl(0 0% 88%);
+  }
+</style>
